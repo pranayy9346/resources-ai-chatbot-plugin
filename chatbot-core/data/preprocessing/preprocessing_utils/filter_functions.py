@@ -21,8 +21,8 @@ def extract_page_content_container(soup, class_name):
 
 def remove_container_by_class(content, class_name):
     """
-    Given HTML content and a class name, removes the content inside the div
-    with that class name and returns the remaining HTML.
+    Given HTML content and a class name, removes every div with that class
+    name and returns the remaining HTML.
 
     Parameters:
     - content (str): HTML string.
@@ -32,9 +32,7 @@ def remove_container_by_class(content, class_name):
     - str: HTML filtered from the div with class class_name.
     """
     soup = BeautifulSoup(content, "lxml")
-    content_div = soup.find("div", class_=class_name)
-
-    if content_div:
+    for content_div in soup.find_all("div", class_=class_name):
         content_div.decompose()
 
     return str(soup)
